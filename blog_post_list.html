@@ -1,0 +1,24 @@
+<!-- blog/templates/blog/blog_post_list.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Posts</title>
+</head>
+<body>
+    <h1>Blog Posts</h1>
+    <ul>
+        {% for post in blog_posts %}
+            <li>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content|truncatewords:30 }}</p> <!-- Display a truncated version of the content -->
+                <p>Published on: {{ post.published_at }}</p>
+            </li>
+        {% empty %}
+            <li>No blog posts available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
